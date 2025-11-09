@@ -1,0 +1,949 @@
+/* --- VARIABLES Y FUENTES --- */
+:root {
+    --color-primary: #a78b5e; /* Tono Dorado/Marrón de fondo */
+    --color-secondary: #705b41; /* Marrón más oscuro (Textos/Footer) */
+    --color-light-brown: #f8f3eb; /* Fondo claro */
+    --color-dark-brown: #332f28; /* Texto oscuro/Footer */
+    --color-gold: #c9a75d; /* Acentos dorados */
+    --color-orange: #ff9800; /* Acento de corazón/testimonio */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--color-dark-brown);
+    /* Se añade un padding superior al cuerpo para evitar que el contenido se esconda bajo el nav fijo */
+    padding-top: 4.5rem; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+}
+
+/* --- UTILIDADES Y GENERALES --- */
+.page-section {
+    padding: 5rem 0; /* Se aumenta el padding vertical base para que "respire" */
+}
+
+.section-heading {
+    font-size: 2.5rem;
+    color: var(--color-dark-brown);
+    margin-top: 1rem;
+}
+
+.icon-main-title {
+    font-size: 2rem;
+    color: var(--color-gold);
+}
+
+.text-gold { color: var(--color-gold) !important; }
+.text-brown-dark { color: var(--color-secondary) !important; }
+.text-dark-brown { color: var(--color-dark-brown) !important; }
+.text-orange { color: var(--color-orange) !important; }
+.bg-light-brown { background-color: var(--color-light-brown) !important; }
+.bg-dark-brown { background-color: var(--color-dark-brown) !important; }
+
+/* Efecto de aparición al hacer scroll */
+.slide-up {
+    visibility: hidden;
+}
+
+/* --- BOTONES --- */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+.btn-xl {
+    padding: 1.25rem 2.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 10rem;
+}
+
+/* --- 1. NAVEGACIÓN (HEADER) --- */
+#mainNav {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.logo-club {
+    font-size: 0.7rem;
+    color: var(--color-dark-brown);
+    font-weight: 600;
+}
+
+.logo-name {
+    font-size: 1rem;
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+.nav-link {
+    color: var(--color-secondary) !important;
+    font-weight: 600;
+}
+
+/* Estilos para los botones de idioma en el nav */
+.language-switch .nav-link, 
+.language-switch-desktop .nav-link {
+    font-size: 0.9rem;
+    font-weight: bold;
+    opacity: 0.5;
+    transition: opacity 0.3s, color 0.3s;
+    padding: 0 5px;
+    cursor: pointer;
+}
+
+.language-switch .separator,
+.language-switch-desktop .separator {
+    color: var(--color-secondary);
+    padding: 0 2px;
+}
+
+.lang-btn.active {
+    color: var(--color-primary) !important;
+    opacity: 1;
+}
+
+.lang-btn:hover {
+    color: var(--color-primary) !important;
+    opacity: 0.8;
+}
+
+/* Ocultar la versión de escritorio en móvil y viceversa */
+@media (max-width: 991.98px) {
+    .language-switch-desktop {
+        display: none !important;
+    }
+    /* Asegura que los elementos del menú hamburguesa sean visibles */
+    .language-switch { 
+        display: flex !important;
+        justify-content: center;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        border-top: 1px solid rgba(0,0,0,.1);
+        padding-top: 10px;
+    }
+}
+@media (min-width: 992px) {
+    .language-switch {
+        display: none !important;
+    }
+}
+
+
+/* --- UX/UI: ESTILOS DE HIPERVÍNCULOS (Hover, Focus) --- */
+
+/* Enlaces de navegación */
+.nav-link:not(.lang-btn):hover,
+.nav-link:focus {
+    color: var(--color-primary) !important;
+    transform: scale(1.05);
+    transition: transform 0.2s, color 0.2s;
+}
+
+/* Enlaces de Contacto/Footer */
+.hover-highlight-link:hover,
+.footer-link:hover {
+    color: var(--color-gold) !important;
+    text-decoration: underline !important;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+
+/* Iconos de Redes Sociales */
+.social-icon-link:hover {
+    color: var(--color-gold) !important;
+    transform: scale(1.2);
+    transition: transform 0.2s, color 0.2s;
+}
+
+/* --- 2. BANNER PRINCIPAL (MASTHEAD) --- */
+.masthead {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 40rem;
+    padding-top: 4.5rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.7) 100%), url('assets/img/banner_bg.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.masthead h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+}
+
+.masthead .divider {
+    max-width: 3.25rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-width: 0.2rem;
+    border-color: var(--color-gold);
+}
+
+@media (min-width: 992px) {
+    .masthead h1 {
+        font-size: 4rem;
+    }
+}
+
+/* --- 3. NOSOTROS (MISIÓN, VISIÓN, VALORES) --- */
+.card-mision-vision-valores {
+    border: 1px solid var(--color-light-brown);
+    border-left: 5px solid var(--color-gold);
+    border-radius: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.card-mision-vision-valores:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.icon-mision-vision-valores {
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    margin-right: 0.5rem;
+}
+
+.icon-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-light-brown);
+    padding-bottom: 5px;
+}
+
+/* --- 4. SERVICIOS --- */
+.service-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+}
+
+.service-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    border-color: var(--color-gold);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* --- 5 y 6. SLIDERS (GALERÍA Y TESTIMONIOS) --- */
+.section-slider {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.slider-container {
+    max-width: 90%;
+}
+
+.slick-prev:before, .slick-next:before {
+    color: var(--color-primary) !important;
+    font-size: 30px !important;
+}
+
+.slick-dots li button:before {
+    color: var(--color-primary) !important;
+    opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+    opacity: 1;
+}
+
+/* Estilo para los testimonios */
+.testimonio-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: var(--color-orange);
+    margin-bottom: 1rem;
+}
+
+/* --- 7. CONTACTO (FORMULARIO Y MAPA) --- */
+.map-container {
+    overflow: hidden;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    position: relative;
+    height: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-container iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+
+.form-control {
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+}
+
+/* --- ARREGLO CRUCIAL PARA intl-tel-input --- */
+.iti { 
+    display: block !important; 
+    width: 100%;
+}
+
+.iti__flag-container {
+    height: calc(1.5em + .75rem + 2px); 
+}
+
+#whatsapp-phone-input {
+    width: 100% !important;
+    height: calc(1.5em + .75rem + 2px); /* Altura estándar de un input */
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+/* Espacio reservado para el mensaje de respuesta */
+.form-response-container {
+    min-height: 50px; /* Asegura espacio para el mensaje */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilo para el mensaje de respuesta (Éxito o Error) - UX mejorada */
+.form-response-message {
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px !important;
+    opacity: 0; /* Lo inicializa en cero para la animación */
+    width: 100%;
+}
+
+.form-response-message.show {
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.text-success {
+    color: #155724 !important; /* Color verde oscuro para éxito */
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.text-danger {
+    color: #721c24 !important; /* Color rojo oscuro para error */
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- 8. FOOTER --- */
+.bg-dark-brown {
+    background-color: var(--color-dark-brown) !important;
+    color: #fff;
+}
+
+.text-white-75 {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* --- BOTONES FLOTANTES (WhatsApp y Scroll Top) --- */
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important; /* QUITA CUALQUIER LÍNEA DE SUBRAYADO */
+    line-height: 1;
+}
+
+.whatsapp-float:hover {
+    color: #fff;
+    background-color: #128c7e;
+}
+
+/* Animación de "pulse" de Animate.css para el WhatsApp */
+.animate__pulse.animate__infinite {
+    animation-duration: 3s;
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 120px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-primary);
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s, background-color 0.3s;
+}
+
+.scroll-to-top.show {
+    opacity: 1;
+}
+
+.scroll-to-top:hover {
+    background-color: var(--color-secondary);
+}
+/* ==== Ajustes de tamaño para el logo ==== */
+
+/* Logo principal en el encabezado */
+header .navbar-brand img {
+  width: 140px;     /* tamaño fijo recomendado */
+  height: auto;     /* mantiene proporción */
+  max-height: 80px; /* evita que se agrande en pantallas grandes */
+}
+
+/* Logo del footer */
+footer .footer-logo img {
+  width: 120px;     /* un poco más pequeño que el superior */
+  height: auto;
+  max-height: 70px;
+  object-fit: contain; /* evita distorsión */
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ====== LOGOS HEADER Y FOOTER ====== */
+
+/* Logo del encabezado */
+.logo-header {
+  width: 90px;        /* tamaño exacto */
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
+  margin-right: 2px; /* espacio entre logo y texto */
+}
+
+/* Texto al lado del logo en el encabezado */
+.navbar-brand span {
+  font-weight: 700;
+  background: linear-gradient(90deg, #d4af37, #f9e076, #d4af37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+  animation: shine 4s linear infinite;
+}
+
+/* Efecto de brillo en movimiento */
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 576px) {
+  .logo-header {
+    width: 70px;
+    margin-right: 8px;
+  }
+}
+
+/* ====== Logo del footer - tamaño real y sin espacio extra ====== */
+.logo-footer {
+  width: 125px !important;   /* fuerza el tamaño real (más grande) */
+  height: auto !important;
+  display: inline-block;
+  margin-bottom: 2px !important; /* reduce al mínimo el espacio con el texto */
+  background: transparent !important;
+  padding: 0 !important;
+  vertical-align: middle;
+  border-radius: 0;
+  transition: transform 0.3s ease;
+}
+
+.logo-footer:hover {
+  transform: scale(1.07);
+}
+
+
+/* Ajuste para pantallas medianas */
+@media (max-width: 992px) {
+  .logo-header {
+    width: 80px;
+  }
+  .logo-footer {
+    width: 90px;
+  }
+
+/* Ajuste general para pantallas pequeñas */
+@media (max-width: 768px) {
+  .logo-header {
+    width: 70px;
+  }
+  .logo-footer {
+    width: 80px;
+  }
+}
+
+}
+
+/* ====== CABECERA COMPACTA (todas las pantallas) ====== */
+.navbar,
+header.sticky-top,
+.navbar.fixed-top {
+  padding: 8px 0 !important;            /* antes seguramente estaba en 16–24px */
+  min-height: 0;                         /* evita alturas mínimas grandes */
+}
+
+/* Logo del header un poco más pequeño */
+.logo-header {
+  width: 74px;                           /* antes 90px */
+  height: auto;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Espaciado/altura del menú */
+.navbar-nav .nav-link {
+  padding: 6px 10px;                     /* antes 10–14px */
+  line-height: 1.2;
+}
+
+/* Opcional: reduce el tamaño del texto del menú levemente */
+.navbar-nav .nav-link { font-size: 1rem; }
+
+/* ====== Responsivo ====== */
+@media (max-width: 992px) {
+  .logo-header { width: 64px; }
+  .navbar { padding: 7px 0 !important; }
+  .navbar-nav .nav-link { padding: 6px 8px; font-size: .97rem; }
+}
+@media (max-width: 576px) {
+  .logo-header { width: 54px; }
+  .navbar { padding: 6px 0 !important; }
+  .navbar-nav .nav-link { padding: 5px 8px; font-size: .95rem; }
+}
+
+/* Si usas un header fijo y compensabas con padding-top en el body, bájalo también */
+body { 
+  /* si tenías 110–120px, prueba: */
+  padding-top: 78px;                     /* ajusta a tu gusto (70–84px) */
+  scroll-padding-top: 78px;              /* para anclas/#secciones */
+}
+
+/* ====== Ajuste fino del header fijo ====== */
+header,
+.navbar,
+.navbar.fixed-top,
+header.sticky-top {
+  padding-bottom: 0 !important;       /* elimina el espacio debajo del logo */
+  margin-bottom: 0 !important;
+  line-height: 1.1;
+}
+
+/* Si el contenedor del logo o nav tiene altura forzada */
+.navbar-brand,
+.logo-container {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Ajusta el contenido inmediatamente debajo del header */
+body {
+  scroll-padding-top: 70px;           /* ajusta si usas menú anclado (#secciones) */
+}
+
+/* Para pantallas pequeñas — reduce aún más el espacio */
+@media (max-width: 768px) {
+  header,
+  .navbar {
+    padding-top: 4px !important;
+    padding-bottom: 0 !important;
+  }
+}
+/* ====== FIN AJUSTES DE CABECERA COMPACTA ====== */
+
+/* ================================
+   HEADER FIJO CON EFECTO SHRINK
+   ================================ */
+
+/* Estado inicial (sin scroll) */
+#mainNav {
+  --hp-top: 14px;
+  --hp-bottom: 10px;
+  background: #ffffff;
+  transition: all 0.25s ease;
+  box-shadow: none;
+  padding-top: var(--hp-top);
+  padding-bottom: var(--hp-bottom);
+  z-index: 1030;
+}
+
+/* Al hacer scroll se compacta */
+#mainNav.is-scrolled {
+  --hp-top: 6px;
+  --hp-bottom: 2px;
+  padding-top: var(--hp-top);
+  padding-bottom: var(--hp-bottom);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(5px) saturate(1.2);
+}
+
+/* Alineación del logo y texto */
+#mainNav .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  line-height: 1;
+}
+
+#mainNav .navbar-brand img {
+  max-height: 54px;
+  transition: max-height 0.25s ease;
+}
+
+#mainNav.is-scrolled .navbar-brand img {
+  max-height: 46px;
+}
+
+/* Espaciado del menú */
+#mainNav .navbar-nav > li > a {
+  padding: 8px 12px;
+  line-height: 1.3;
+}
+
+/* Evita que el contenido quede oculto por el navbar fijo */
+body {
+  scroll-padding-top: 80px;
+}
+
+/* ===========================
+   LOGO DEL ENCABEZADO
+=========================== */
+#mainNav .navbar-brand img {
+  height: auto;             /* mantiene proporciones */
+  width: auto;              /* evita estiramiento */
+  max-height: 90px;         /* altura máxima visible del logo */
+  object-fit: contain;      /* mantiene proporción dentro del espacio */
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+#mainNav.is-scrolled .navbar-brand img {
+  max-height: 80px;         /* se reduce suavemente al hacer scroll */
+  transform: scale(0.98);
+}
+/* ===========================
+   FIN LOGO DEL ENCABEZADO
+=========================== */ 
+
+/* Contenedor del logo + texto */
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  gap:0;                /* sin separación extra */
+}
+
+/* Logo junto al texto */
+.navbar-brand .logo-header{
+  width:90px;           /* tu tamaño actual */
+  height:auto;
+  margin-right:4px;     /* ajusta 0–6px a tu gusto */
+}
+
+
+/* Texto dorado elegante, sin animación molesta */
+.navbar-brand span{
+  font-weight:700;
+  background:linear-gradient(90deg,#cda434,#f0d27a,#cda434);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+          background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(0,0,0,.05), 0 0 3px rgba(205,164,52,.25);
+}
+
+/* Si quieres un destello solo al pasar el mouse */
+.navbar-brand:hover span{
+  animation:shine 1.2s linear 1;
+}
+@keyframes shine{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+
+/* Respeta accesibilidad: desactiva animación si el usuario lo pide */
+@media (prefers-reduced-motion: reduce){
+  .navbar-brand:hover span{animation:none}
+}
+
+/* Acerca el texto un pelín más */
+.navbar-brand span{ margin-left:-1px; }  /* opcionalísimo */
+/* ===========================
+   FIN HEADER FIJO CON EFECTO SHRINK
+=========================== */
+
+/* 1) Logo + texto alineados y pegados */
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  gap:8px;                 /* espacio entre logo y texto: ajusta 0–12px */
+}
+
+/* 2) Logo: tamaño, nitidez y animación SUAVE al pasar el mouse */
+.logo-header{
+  width:64px;              /* ajusta si lo quieres un poco mayor/menor */
+  height:auto;
+  object-fit:contain;
+  display:inline-block;
+  vertical-align:middle;
+  will-change:transform;
+}
+
+/* Efecto moverse a la derecha y volver (solo hover) */
+.navbar-brand:hover .logo-header{
+  animation:sway 1.6s ease-in-out infinite;
+}
+@keyframes sway{
+  0%{transform:translateX(0)}
+  50%{transform:translateX(4px)} /* mueve 4px; puedes usar 2–6px */
+  100%{transform:translateX(0)}
+}
+
+/* 3) Dorado elegante en el texto (sin parpadeos) */
+.logo-text{
+  font-weight:700;
+  background:linear-gradient(90deg,#cda434,#f0d27a,#cda434);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+          background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(0,0,0,.05), 0 0 3px rgba(205,164,52,.25);
+}
+
+/* 4) Responsive: reduce un poquito en pantallas pequeñas */
+@media (max-width: 576px){
+  .logo-header{ width:52px; }
+  .navbar-brand{ gap:6px; }
+  .logo-text{ font-size:0.95rem; }
+}
+
+/* Accesibilidad: si el usuario prefiere menos movimiento, desactiva animación */
+@media (prefers-reduced-motion: reduce){
+  .navbar-brand:hover .logo-header{ animation:none; }
+}
+
+
+/* --- Junta logo y texto en la cabecera --- */
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  gap:6px;              /* ajusta a 2–8px según gusto */
+  margin:0 !important;
+  padding:0 !important;
+}
+
+/* Asegúrate de usar .logo-header en el <img> del header */
+.navbar-brand img,
+.logo-header{
+  width:64px;           /* ajusta si lo quieres más grande/pequeño */
+  height:auto;
+  margin:0 !important;  /* borra márgenes heredados (p.ej. 10px) */
+}
+
+/* El texto no debe tener márgenes extras */
+.navbar-brand .logo-text,
+.navbar-brand span{
+  margin:0 !important;
+  line-height:1.1;      /* más compacto */
+}
+
+/* IMPORTANTE: evita usar .logo-footer en el header */
+header .logo-footer{ margin:0 !important; width:auto; }
+
+/* HERO con imagen de fondo */
+.masthead{
+  background-image: url("assets/img/fondo-banner.jpg"); /* pon tu imagen aquí */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 90vh;           /* ocupa alto visual, ajústalo si quieres */
+  display: flex;
+  align-items: center;
+}
+
+/* Sombra/velo para que el texto se lea mejor */
+.masthead::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35));
+  /* si prefieres un velo cálido:
+     background: rgba(88,70,40,.35); */
+  z-index:0;
+}
+
+/* Asegura que el contenido quede encima del velo */
+.masthead .container{
+  position:relative;
+  z-index:1;
+}
+
+/* Compensa el navbar fijo si te tapa el inicio (ajusta a tu altura real) */
+.masthead{ padding-top: 90px; }
+
+/* Responsive */
+@media (max-width: 768px){
+  .masthead{ 
+    min-height: 70vh; 
+    padding-top: 80px;
+    background-attachment: scroll; /* evita saltos en móviles */
+  }
+  .masthead h1{ font-size: 1.9rem; line-height: 1.3; }
+}
+
+@media (min-width: 992px){
+  .masthead{ background-attachment: fixed; }
+}
+/* ===========================
+   FIN HERO CON IMAGEN DE FONDO
+=========================== */
+
+.masthead h1,
+.masthead p {
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+.masthead .btn-primary {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.masthead h1 {
+  background: linear-gradient(90deg, #f9e076, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+}
+.masthead .btn-primary:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+.masthead::before {
+  background: rgba(0, 0, 0, 0.45);
+}
+/* ===========================
+   FIN HERO CON IMAGEN DE FONDO
+=========================== */
+
+.masthead h1 {
+  font-weight: 700;
+  background: linear-gradient(90deg, #d4af37, #f9e076, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.3);
+  animation: shineText 5s linear infinite;
+}
+
+@keyframes shineText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.masthead p {
+  color: #f0e6c8;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Selector de idioma inline (mobile) — compacto y claro ===== */
+.lang-inline{
+  position:absolute; top:6px; right:68px; z-index:1050;
+  display:flex; align-items:center; gap:4px;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  border-radius:999px; padding:4px 8px;
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+
+.lang-inline .nav-link{
+  padding:4px 8px !important;
+  line-height:1;
+  border-radius:999px;
+  font-size:12px;            /* ↓ tamaño de texto */
+  transition:all .2s ease;   /* animación suave */
+}
+
+.lang-inline .separator{
+  font-size:12px;
+  margin:0 2px;
+  opacity:.6;
+}
+
+/* Estado activo (se mantiene con localStorage vía JS) */
+.lang-btn.active{
+  background:var(--color-primary);
+  color:#fff !important;
+  box-shadow:0 0 0 2px rgba(212,175,55,.25) inset; /* halo dorado suave */
+}
+
+/* No activo */
+.lang-btn:not(.active){
+  background:rgba(0,0,0,.02);
+}
+
+/* Aún más compacto en pantallas angostas */
+@media (max-width: 400px){
+  .lang-inline{ right:60px; top:4px; padding:3px 6px; }
+  .lang-inline .nav-link{ font-size:11px; padding:3px 6px !important; }
+}
+/* ===========================
+   FIN Selector de idioma inline (mobile)
+=========================== */
